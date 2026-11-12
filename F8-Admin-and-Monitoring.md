@@ -18,8 +18,8 @@ UI status: `/admin`, `/admin/users` and `/admin/logs` have screens; pipeline hea
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    Admin(["👤 Admin"])
-    Dev(["👤 Developer"])
+    Admin(["Admin"])
+    Dev(["Developer"])
 
     subgraph F8["F8 Admin & Monitoring"]
         UC1(["Search and filter users"])
