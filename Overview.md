@@ -17,15 +17,15 @@ I Cheer TOR does four things:
 
 | # | Feature | Main actor | Summary | UI status |
 |---|---|---|---|---|
-| F1 | [Authentication & Roles](F1-Authentication-and-Roles) | Everyone | Google sign-in, JWT, three-role model | ✅ Screens built |
-| F2 | [TOR Search & Detail](F2-TOR-Search-and-Detail) | User | Search, filter, view details, compare, download documents | ✅ Screens built |
-| F3 | [Data Ingestion](F3-Data-Ingestion) | Operator | Pull announcements from the e-GP RSS feed and egp2, filter software work, resolve phase | ⚙️ Scripts |
-| F4 | [AI Extraction](F4-AI-Extraction) | Operator | Gemini reads the TOR, code validates numbers and computes red flags | ⚙️ Scripts |
-| F5 | [Vendor Profile & Matching](F5-Vendor-Profile-and-Matching) | User | Company profile checked against TOR qualifications | ✅ Screens built |
-| F6 | [Bookmarks & Notifications](F6-Bookmarks-and-Notifications) | User | Bookmarks, in-app inbox, email alerts | ✅ Screens built (automatic alerts not wired) |
-| F7 | [Data Quality Review](F7-Data-Quality-Review) | User, Admin | Correction reports, admin review of AI output, source-conflict checks | 🟡 API only |
-| F8 | [Admin & Monitoring](F8-Admin-and-Monitoring) | Admin, Developer | User status and roles, audit log, pipeline health | 🟡 Users/logs have screens, health is API only |
-| F9 | [PDPA](F9-PDPA) | User | Consent, data export, account deletion | 🟡 API only |
+| F1 | [Authentication & Roles](F1-Authentication-and-Roles) | Everyone | Google sign-in, JWT, three-role model | Screens built |
+| F2 | [TOR Search & Detail](F2-TOR-Search-and-Detail) | User | Search, filter, view details, compare, download documents | Screens built |
+| F3 | [Data Ingestion](F3-Data-Ingestion) | Operator | Pull announcements from the e-GP RSS feed and egp2, filter software work, resolve phase | Scripts |
+| F4 | [AI Extraction](F4-AI-Extraction) | Operator | Gemini reads the TOR, code validates numbers and computes red flags | Scripts |
+| F5 | [Vendor Profile & Matching](F5-Vendor-Profile-and-Matching) | User | Company profile checked against TOR qualifications | Screens built |
+| F6 | [Bookmarks & Notifications](F6-Bookmarks-and-Notifications) | User | Bookmarks, in-app inbox, email alerts | Screens built (automatic alerts not wired) |
+| F7 | [Data Quality Review](F7-Data-Quality-Review) | User, Admin | Correction reports, admin review of AI output, source-conflict checks | API only |
+| F8 | [Admin & Monitoring](F8-Admin-and-Monitoring) | Admin, Developer | User status and roles, audit log, pipeline health | Users/logs have screens, health is API only |
+| F9 | [PDPA](F9-PDPA) | User | Consent, data export, account deletion | API only |
 
 ## How data flows through the system
 
