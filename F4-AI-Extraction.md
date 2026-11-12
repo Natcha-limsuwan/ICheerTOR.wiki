@@ -22,7 +22,7 @@ The work is split clearly between the AI and code:
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    Dev(["👤 Developer"])
+    Dev(["Developer"])
     Op(["Pipeline operator"])
 
     subgraph F4["F4 AI Extraction"]
