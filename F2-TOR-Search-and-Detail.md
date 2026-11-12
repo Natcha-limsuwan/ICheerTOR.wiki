@@ -18,8 +18,7 @@ flowchart LR
     subgraph F2["F2 TOR Search & Detail"]
         UC1(["Search, filter, sort TORs"])
         UC2(["View TOR detail"])
-        UC3(["Compare TORs"])
-        UC4(["Download TOR documents"])
+        UC3(["Download TOR documents"])
     end
 
     EGP[["e-GP"]]
@@ -27,8 +26,7 @@ flowchart LR
     User --- UC1
     User --- UC2
     User --- UC3
-    User --- UC4
-    UC4 --- EGP
+    UC3 --- EGP
 ```
 
 | Use case | Main flow | Alternative flow |
@@ -36,7 +34,6 @@ flowchart LR
 | Search | Enter query/filters → `GET /api/tor` → paginated cards | Query longer than 200 characters or more than 12 terms → 400 |
 | Show match in list (extends *Search*) | `includeMatch=true` adds a [F5](F5-Vendor-Profile-and-Matching) result to every row | No profile → `match` is `null` |
 | View detail | Open a card → `GET /api/tor/:id` → summary, qualifications, key dates, red flags, conflicts | Not yet read by AI → empty `parsedData`, `extractionStatus = pending` |
-| Compare | Select several → `/compare?ids=a,b,c` → one `GET /api/tor/:id` per id, shown side by side | — |
 | Download documents (extends *View detail*) | Click button → `GET /api/tor/:id/document` → ZIP URL on e-GP | e-GP has no archive → `available: false` with a link to the project page |
 
 ## API
