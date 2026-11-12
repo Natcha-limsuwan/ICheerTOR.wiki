@@ -15,8 +15,8 @@ Help users **follow** the projects they care about:
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    User(["👤 User"])
-    Op(["⚙️ Operator"])
+    User(["User"])
+    Op(["Operator"])
 
     subgraph F6["F6 Bookmarks & Notifications"]
         UC1(["Bookmark / unbookmark a TOR"])
