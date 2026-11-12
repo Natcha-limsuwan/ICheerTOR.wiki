@@ -23,7 +23,7 @@ The work is split clearly between the AI and code:
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
     Dev(["👤 Developer"])
-    Op(["⚙️ Pipeline operator"])
+    Op(["Pipeline operator"])
 
     subgraph F4["F4 AI Extraction"]
         UC5(["Evaluate a prompt<br/>against the gold set"])
