@@ -19,9 +19,9 @@ UI status: all three have APIs, but the frontend has no screens for them yet.
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    User(["👤 User"])
-    Admin(["👤 Admin"])
-    Op(["⚙️ Operator"])
+    User(["User"])
+    Admin(["Admin"])
+    Op(["Operator"])
 
     subgraph F7["F7 Data Quality Review"]
         UC1(["Report a correction"])
