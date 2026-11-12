@@ -16,7 +16,7 @@ Match results are **computed on every request and never stored**, because both t
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    User(["👤 User"])
+    User(["User"])
 
     subgraph F5["F5 Vendor Profile & Matching"]
         UC1(["Create company profile"])
