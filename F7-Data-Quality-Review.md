@@ -46,12 +46,12 @@ flowchart LR
 
 | Method | Path | Access | Body / Query | Description |
 |---|---|---|---|---|
-| POST | `/api/tor/:id/corrections` | 🔑 | `{ fieldPath, correctedValue }` | Create a `UserCorrection` with status `pending` (201) |
-| GET | `/api/admin/tor-review` | 🛡️ | `status` = `pending` (default) \| `verified` \| `outdated` \| `all`, `page`, `limit` | Queue of TORs with `needsReview` |
-| GET | `/api/admin/tor-review/:id` | 🛡️ | — | Fields to check, with reason and page number |
-| PUT | `/api/admin/tor-review/:id` | 🛡️ | `{ changes, note?, verify? = true, dryRun? }` | Apply fixes and verify |
-| GET | `/api/admin/tor-checks` | 🛡️ | `page`, `limit` | TORs with `dataChecks.needsCheck = true` |
-| PATCH | `/api/admin/tor-checks/:id` | 🛡️ | `{ note? }` | Mark the current conflicts as checked |
+| POST | `/api/tor/:id/corrections` | Sign-in | `{ fieldPath, correctedValue }` | Create a `UserCorrection` with status `pending` (201) |
+| GET | `/api/admin/tor-review` | Admin | `status` = `pending` (default) \| `verified` \| `outdated` \| `all`, `page`, `limit` | Queue of TORs with `needsReview` |
+| GET | `/api/admin/tor-review/:id` | Admin | — | Fields to check, with reason and page number |
+| PUT | `/api/admin/tor-review/:id` | Admin | `{ changes, note?, verify? = true, dryRun? }` | Apply fixes and verify |
+| GET | `/api/admin/tor-checks` | Admin | `page`, `limit` | TORs with `dataChecks.needsCheck = true` |
+| PATCH | `/api/admin/tor-checks/:id` | Admin | `{ note? }` | Mark the current conflicts as checked |
 
 Fields an admin may edit (`EDITABLE_FIELDS`): `title`, `agencyName`, `budget`, `medianPrice`, `workType`, `scopeOfWork`, `summary`, `qualifications`, `evaluationCriteria`, `warrantyMonths`, `contractDurationDays`, `submissionDate`, `documentConflicts`.
 
