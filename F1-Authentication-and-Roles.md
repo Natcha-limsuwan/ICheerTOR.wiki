@@ -44,9 +44,9 @@ flowchart LR
 
 | Method | Path | Access | Description |
 |---|---|---|---|
-| GET | `/api/auth/google` | 🌐 | Start OAuth (scopes `profile`, `email`) |
-| GET | `/api/auth/google/callback` | 🌐 | Issue JWT, redirect to `FRONTEND_URL/callback?token=...` |
-| GET | `/api/auth/me` | 🔑 | Return the JWT payload `{ id, email, name, role, status }` |
+| GET | `/api/auth/google` | Public | Start OAuth (scopes `profile`, `email`) |
+| GET | `/api/auth/google/callback` | Public | Issue JWT, redirect to `FRONTEND_URL/callback?token=...` |
+| GET | `/api/auth/me` | Sign-in | Return the JWT payload `{ id, email, name, role, status }` |
 
 ### Middleware used by other features
 
