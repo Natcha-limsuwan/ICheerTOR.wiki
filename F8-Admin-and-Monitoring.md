@@ -1,330 +1,101 @@
 # F8 · Admin & Monitoring
 
-> [← System Overview](Overview) · Main code: `backend/src/routes/admin.routes.ts`, `backend/src/services/pipeline-health.ts`, `backend/src/db/models/admin-action-log.ts`, `frontend/app/(admin)/`
+> [← System Overview](Overview) · Status: design draft
 
-## Purpose
+## Goal
 
-Give administrators the tools to:
-
-1. **Manage users**: approve, verify, suspend, ban, reinstate.
-2. **Manage roles**: promote or demote (see the role table in [F1](F1-Authentication-and-Roles)).
-3. **Audit**: every admin action is written to an audit log.
-4. **Watch the pipeline**: a plain-language summary of whether the RSS poller, egp2 ingest and AI extraction are healthy.
-
-UI status: `/admin`, `/admin/users` and `/admin/logs` have screens; pipeline health is API only.
+Give admins tools to manage users and roles, see an audit trail, and know whether the data pipeline is healthy.
 
 ## Use cases
 
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    Admin(["Admin"])
-    Dev(["Developer"])
+    Admin(["👤 Admin"])
+    Dev(["👤 Developer"])
 
     subgraph F8["F8 Admin & Monitoring"]
-        UC1(["Search and filter users"])
-        UC2(["Approve / verify users"])
-        UC3(["Suspend / ban / reinstate"])
-        UC4(["Set role to admin or user"])
-        UC6(["View audit log"])
-        UC7(["View pipeline health"])
-        UC5(["Set role to developer"])
+        UC1(["List / search users"])
+        UC2(["Suspend, ban, reinstate"])
+        UC3(["Change role"])
+        UC4(["View audit log"])
+        UC5(["View pipeline health"])
     end
 
     Admin --- UC1
     Admin --- UC2
-    Admin --- UC3
     Admin --- UC4
-    Admin --- UC6
-    Admin --- UC7
-    Dev --- UC5
+    Admin --- UC5
+    Dev --- UC3
 ```
 
-A Developer can do everything an Admin can. *Approve/verify*, *Suspend/ban/reinstate* and both *Set role* use cases **include** writing an audit log entry.
+## API sketch
 
-| Use case | Rules |
-|---|---|
-| Change user status | `action` must be `approve`, `verify`, `suspend`, `ban` or `reinstate`; developer accounts cannot be targeted |
-| Change role | A developer may set `developer`/`admin`/`user`; an admin may set only `admin`/`user`; only a developer may change a developer; nobody can change their own role; setting the same role again → 400 |
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/admin/users` | List users |
+| PATCH | `/api/admin/users/:id` | `{ action: suspend / ban / reinstate }` |
+| PATCH | `/api/admin/users/:id/role` | `{ role }` |
+| GET | `/api/admin/logs` | Audit log |
+| GET | `/api/admin/pipeline/health` | Pipeline status |
 
-## API
+## Flow
 
-Every route goes through `authenticate` + `requireRole("admin", "developer")`.
+```text
+PATCH /api/admin/users/:id { action, reason }:
+    require role admin or developer
+    target = find user
+    if target.role == developer → 403
+    target.status = new status for action
+    write audit log(admin, target, action, before, after, reason)
 
-| Method | Path | Body / Query | Description |
-|---|---|---|---|
-| GET | `/api/admin/users` | `status`, `role`, `q`, `page`, `limit` (default 50) | User list |
-| PATCH | `/api/admin/users/:id` | `{ action, reason? }` | Change status |
-| PATCH | `/api/admin/users/:id/role` | `{ role, reason? }` | Change role |
-| GET | `/api/admin/logs` | `action`, `page`, `limit` | Audit log |
-| GET | `/api/admin/pipeline/health` | — | Pipeline health snapshot |
+PATCH /api/admin/users/:id/role { role }:
+    if caller is admin and role == developer → 403
+    if target == caller → 403          # cannot change own role
+    update role; write audit log
 
-### Example `/pipeline/health` response
-
-```json
-{
-  "data": {
-    "status": "warning",
-    "checkedAt": "2026-11-10T06:00:00.000Z",
-    "problems": [
-      { "level": "warning", "stage": "rss", "message": "D0: เคยมีรอบที่รายการอาจหลุด 2 ครั้ง — ควรดึงถี่ขึ้น" },
-      { "level": "warning", "stage": "extraction", "message": "AI อ่านไม่สำเร็จ 3 ฉบับ" }
-    ],
-    "rss": [{ "announceType": "B0", "lastSuccessAt": "...", "gaps": 0, "failures": 0 }],
-    "rssCandidates": { "new": 2, "ingested": 140, "failed": 1 },
-    "egp2LastJob": { "status": "completed", "startedAt": "...", "counts": { "fetched": 900, "created": 3 } },
-    "extraction": { "byStatus": { "completed": 120, "pending": 8, "failed": 3 }, "waitingOpen": 5, "stuck": 0, "needsReview": 14, "needsCheck": 2 },
-    "vertex7d": { "calls": 40, "failures": 2 }
-  }
-}
+GET /api/admin/pipeline/health:
+    rss    = last successful poll time
+    egp2   = last sync result
+    ai     = count of pending / failed / stuck TORs
+    problems = rules(rss too old in office hours, many failures, ...)
+    return { status: ok | warning | error, problems }
 ```
 
-Numbers are illustrative; problem messages are in Thai for display. The shape follows `PipelineHealth extends PipelineSnapshot` in the code.
-
-## Sequence diagrams
-
-### Change a user's status
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor A as Admin
-    participant FE as /admin/users
-    participant MW as authenticate + requireRole
-    participant R as PATCH /api/admin/users/:id
-    participant DB as MongoDB
-
-    A->>FE: Select user, click Suspend, enter reason
-    FE->>MW: PATCH { action: "suspend", reason }
-    alt Not admin/developer
-        MW-->>FE: 403
-    else OK
-        MW->>R: next()
-        R->>R: Is action allowed?
-        R->>DB: User.findById(id)
-        alt Not found
-            R-->>FE: 404
-        else Target is a developer
-            R-->>FE: 403
-        else
-            R->>DB: user.status = suspended, save()
-            R->>DB: AdminActionLog.create(admin, target, action, previousStatus, newStatus, reason)
-            R-->>FE: 200 user
-        end
-    end
-```
-
-### Change a role
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor A as Admin or Developer
-    participant R as PATCH /api/admin/users/:id/role
-    participant DB as MongoDB
-
-    A->>R: { role: "admin", reason }
-    R->>R: allowedRoles = developer ? [developer, admin, user] : [admin, user]
-    alt Role not allowed
-        R-->>A: 400
-    else
-        R->>DB: User.findById(id)
-        alt Target is developer and caller is not
-            R-->>A: 403
-        else Target is the caller
-            R-->>A: 403 "Cannot change your own role"
-        else Same role
-            R-->>A: 400
-        else
-            R->>DB: role, roleAssignedBy, roleAssignedAt
-            R->>DB: AdminActionLog.create(action = change_role, previousRole, newRole)
-            R-->>A: 200
-        end
-    end
-```
-
-### View pipeline health
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor A as Admin
-    participant R as GET /api/admin/pipeline/health
-    participant PH as PipelineHealth
-    participant DB as MongoDB
-
-    A->>R: Open health view
-    R->>PH: collectPipelineHealth(now)
-    par
-        PH->>DB: RssPollState (all feeds)
-    and
-        PH->>DB: RssCandidate counts by status
-    and
-        PH->>DB: Latest IngestJob (egp2)
-    and
-        PH->>DB: TORRecord counts by extractionStatus, needsReview, needsCheck
-    and
-        PH->>DB: ExtractionLog for the last 7 days
-    end
-    PH->>PH: assessHealth(snapshot, now), a pure function
-    PH->>PH: overallLevel(problems)
-    PH-->>R: { ...snapshot, status, problems, checkedAt }
-    R-->>A: 200
-```
-
-## Class diagram
-
-```mermaid
-%%{init: {'flowchart': {'curve': 'linear'}}}%%
-classDiagram
-    direction TB
-
-    class AdminPages {
-        <<frontend>>
-        /admin, /admin/users, /admin/logs
-    }
-    class AdminGuard {
-        <<frontend>>
-    }
-    class AdminRoutes {
-        <<router>>
-        +GET /users
-        +PATCH /users/:id
-        +PATCH /users/:id/role
-        +GET /logs
-        +GET /pipeline/health
-    }
-    class AuthMiddleware {
-        <<middleware · F1>>
-        +authenticate
-        +requireRole(admin, developer)
-    }
-    class PipelineHealth {
-        <<service>>
-        +isOfficeHours(now) boolean
-        +assessHealth(snapshot, now) HealthProblem[]
-        +overallLevel(problems) HealthLevel
-        +collectPipelineHealth(now) PipelineHealthResult
-    }
-    class PipelineHealthResult {
-        <<interface>>
-        +status ok|warning|error
-        +problems HealthProblem[]
-        +checkedAt Date
-    }
-    class PipelineSnapshot {
-        <<interface>>
-        +rss RssFeedSnapshot[]
-        +rssCandidates
-        +egp2LastJob
-        +extraction
-        +vertex7d
-    }
-    class HealthProblem {
-        <<interface>>
-        +level warning|error
-        +stage rss|egp2|extraction
-        +message string
-    }
-    class User {
-        <<model>>
-    }
-    class AdminActionLog {
-        <<model>>
-    }
-    class RssPollState {
-        <<model>>
-    }
-    class RssCandidate {
-        <<model>>
-    }
-    class IngestJob {
-        <<model>>
-    }
-    class ExtractionLog {
-        <<model>>
-    }
-    class TORRecord {
-        <<model>>
-    }
-
-    AdminPages ..> AdminGuard
-    AdminPages ..> AdminRoutes
-    AdminRoutes ..> AuthMiddleware
-    AdminRoutes ..> User
-    AdminRoutes ..> AdminActionLog
-    AdminRoutes ..> PipelineHealth
-    PipelineHealth ..> PipelineHealthResult
-    PipelineHealthResult --|> PipelineSnapshot
-    PipelineHealthResult ..> HealthProblem
-    PipelineHealth ..> RssPollState
-    PipelineHealth ..> RssCandidate
-    PipelineHealth ..> IngestJob
-    PipelineHealth ..> ExtractionLog
-    PipelineHealth ..> TORRecord
-```
-
-## State diagram: `User.status`
+## State: user status
 
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 stateDiagram-v2
     direction LR
-    [*] --> active : first sign-in
-    pending --> active : approve
+    [*] --> active
     active --> suspended : suspend
     suspended --> active : reinstate
     active --> banned : ban
-    suspended --> banned : ban
     banned --> active : reinstate
 ```
 
-`verify` does not change the status; it sets `isVerified = true`. A user who deletes their account in [F9](F9-PDPA) also becomes `banned`.
-
-## Data
+## Data sketch
 
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 erDiagram
-    USERS ||--o{ ADMINACTIONLOGS : "adminUserId / targetUserId"
-    USERS |o--o{ USERS : "roleAssignedBy"
-
-    USERS {
-        ObjectId _id PK
-        string role
-        string status
-        boolean isVerified
-        ObjectId roleAssignedBy FK
-        date roleAssignedAt
-    }
-    ADMINACTIONLOGS {
-        ObjectId _id PK
-        ObjectId adminUserId FK
-        ObjectId targetUserId FK
-        string action "approve | verify | suspend | ban | reinstate | delete_profile | change_role"
+    USER ||--o{ AUDIT_LOG : "performs / targeted"
+    AUDIT_LOG {
+        string action
         string reason
-        string previousStatus
-        string newStatus
-        string previousRole
-        string newRole
+        string before
+        string after
         date createdAt
     }
 ```
 
-## Pipeline health rules
+## Design decisions
 
-| Stage | Warns when |
-|---|---|
-| rss | Never run, e-GP under maintenance, polls failing or silent too long in office hours, a window may have missed items, candidates failed to ingest |
-| egp2 | No ingest history, latest ingest failed, stuck `running` for over 2 hours, latest ingest too old |
-| extraction | Records stuck in `processing`, `failed` records, open projects waiting while the AI hasn't run lately, Vertex failures in the last 7 days |
+- Every admin action writes an audit log.
+- Developer accounts cannot be suspended from the admin panel.
+- Health messages are in plain language so non-developers understand them.
 
-Background: the RSS poller once stopped for 9 days in October 2026 without anyone noticing, and records once sat `failed` because of a teammate's misconfigured `.env`.
+## Open questions
 
-## Findings
-
-| Issue | Impact |
-|---|---|
-| Suspended/banned users keep using their old JWT until it expires (see [F1](F1-Authentication-and-Roles)) | Suspension is not immediate |
-| `delete_profile` is in the log enum but no route uses it | — |
-| The `ban` branch re-checks for admin/developer even though the middleware already did | Redundant code, no behavioural effect |
+- Should the health page alert someone (email/LINE) when the pipeline stops?

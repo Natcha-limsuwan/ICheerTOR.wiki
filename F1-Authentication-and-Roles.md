@@ -1,16 +1,16 @@
 # F1 · Authentication & Roles
 
-> [← System Overview](Overview) · Main code: `backend/src/auth/`, `backend/src/middleware/auth.ts`, `backend/src/routes/auth.routes.ts`, `frontend/components/providers/AuthProvider.tsx`
+> [← System Overview](Overview) · Status: design draft
 
-## Purpose
+## Goal
 
-Authenticate users with their Google account, issue a JWT that the frontend sends with every API call, and control permissions with a three-role model.
+Users sign in with their Google account. The backend issues a JWT that the frontend sends with every request. Access is controlled by role.
 
-| Role | Can do |
+| Role | Can |
 |---|---|
-| `user` | Search TORs, manage company profile, bookmark, receive notifications |
-| `admin` | Everything a user can + suspend/ban/reinstate users, read logs, review data, set roles to `admin`/`user` only |
-| `developer` | Everything an admin can + set any role including `developer`; cannot be suspended through the admin panel |
+| `user` | Search TORs, manage own profile, bookmarks, notifications |
+| `admin` | All of `user` + manage users, review data |
+| `developer` | All of `admin` + assign any role |
 
 ## Use cases
 
@@ -22,7 +22,7 @@ flowchart LR
 
     subgraph F1["F1 Authentication & Roles"]
         UC1(["Sign in with Google"])
-        UC2(["View own identity /me"])
+        UC2(["View my account"])
         UC3(["Sign out"])
     end
 
@@ -34,196 +34,73 @@ flowchart LR
     UC1 --- Google
 ```
 
-| Use case | Main flow | Alternative flow |
+## API sketch
+
+| Method | Path | Purpose |
 |---|---|---|
-| Sign in | Click button → Google → callback → create/update User → issue JWT → store in `localStorage` | Account suspended/banned → back to `/login?error=auth_failed` |
-| Auto-promote to developer (extends *Sign in*) | Email listed in `ADMIN_EMAILS` → role set to `developer` at sign-in | Only for bootstrapping the first admin; afterwards roles are managed in [F8](F8-Admin-and-Monitoring) |
-| Sign out | `logout()` removes the token from `localStorage` | — (no server-side token revocation) |
+| GET | `/api/auth/google` | Start Google sign-in |
+| GET | `/api/auth/google/callback` | Google returns here → issue JWT |
+| GET | `/api/auth/me` | Who am I |
 
-## API
-
-| Method | Path | Access | Description |
-|---|---|---|---|
-| GET | `/api/auth/google` | Public | Start OAuth (scopes `profile`, `email`) |
-| GET | `/api/auth/google/callback` | Public | Issue JWT, redirect to `FRONTEND_URL/callback?token=...` |
-| GET | `/api/auth/me` | Sign-in | Return the JWT payload `{ id, email, name, role, status }` |
-
-### Middleware used by other features
-
-| Function | What it does | Response on failure |
-|---|---|---|
-| `authenticate` | Reads `Authorization: Bearer`, verifies JWT, sets `req.user` | 401 missing/expired, 403 status suspended/banned |
-| `requireRole(...roles)` | Checks `req.user.role` is in the list | 403 |
-| `requireAdmin` / `requireDeveloper` | Shorthands for `requireRole` | 403 |
-| `requireConsent(purpose)` | Checks the latest consent record (see [F9](F9-PDPA)) | 403 |
-
-## Sequence diagrams
-
-### Sign in with Google
+## Flow
 
 ```mermaid
 sequenceDiagram
-    autonumber
     actor U as User
     participant FE as Frontend
-    participant BE as /api/auth
-    participant PP as Passport GoogleStrategy
+    participant BE as Backend
     participant G as Google
-    participant DB as users
 
     U->>FE: Click "Sign in with Google"
-    FE->>BE: Redirect GET /api/auth/google
-    BE->>G: Redirect to consent screen
-    U->>G: Approve
-    G->>BE: GET /google/callback?code=...
-    BE->>PP: passport.authenticate("google")
-    PP->>G: Exchange code for profile
-    G-->>PP: googleId, email, name, photo
-    PP->>DB: User.findOne({ googleId })
-    alt New user
-        PP->>DB: User.create(role = user, or developer if in ADMIN_EMAILS)
-    else Suspended or banned
-        PP-->>BE: done(null, false)
-        BE-->>FE: Redirect /login?error=auth_failed
-    else Existing active user
-        PP->>DB: lastLoginAt = now (promote if in ADMIN_EMAILS)
-    end
-    PP-->>BE: AuthUser
-    BE->>BE: jwt.sign(payload, JWT_SECRET, JWT_EXPIRY = 7d)
-    BE-->>FE: Redirect /callback?token=JWT
-    FE->>FE: setToken() into localStorage
-    FE->>BE: GET /api/auth/me
-    BE-->>FE: { data: AuthUser }
-    FE-->>U: Go to /procurement
+    FE->>BE: /auth/google
+    BE->>G: Redirect to consent
+    G->>BE: Callback with profile
+    BE->>BE: Find or create user, sign JWT
+    BE-->>FE: Redirect with token
+    FE->>FE: Save token
 ```
 
-### Permission check on a normal request
+```text
+on google_callback(profile):
+    user = find user by googleId
+    if not user:
+        user = create user(role = "user", status = "active")
+    if user.status in [suspended, banned]:
+        reject sign-in
+    token = sign_jwt(user.id, user.role, expires = 7 days)
+    redirect to frontend with token
 
-```mermaid
-sequenceDiagram
-    participant FE as Frontend
-    participant A as authenticate
-    participant R as requireRole
-    participant H as Route handler
+middleware authenticate(request):
+    token = read "Authorization: Bearer"
+    if token invalid → 401
+    request.user = decode(token)
 
-    FE->>A: Request + Bearer JWT
-    alt Header missing or verify fails
-        A-->>FE: 401 UNAUTHORIZED
-    else payload.status is suspended/banned
-        A-->>FE: 403 FORBIDDEN
-    else OK
-        A->>R: req.user = payload
-        alt Role not allowed
-            R-->>FE: 403 FORBIDDEN
-        else Allowed
-            R->>H: next()
-            H-->>FE: 200 { data }
-        end
-    end
+middleware requireRole(roles):
+    if request.user.role not in roles → 403
 ```
 
-## Class diagram
-
-```mermaid
-%%{init: {'flowchart': {'curve': 'linear'}}}%%
-classDiagram
-    direction TB
-
-    class AuthProvider {
-        <<frontend>>
-        -user AuthUser
-        -loading boolean
-        +signOut()
-        +refreshUser()
-    }
-    class AdminGuard {
-        <<frontend>>
-    }
-    class ApiClient {
-        <<frontend>>
-        +getToken()
-        +setToken(token)
-        +clearToken()
-        +loginWithGoogle()
-        +logout()
-        +getCurrentUser()
-    }
-    class AuthRoutes {
-        <<router>>
-        +GET /google
-        +GET /google/callback
-        +GET /me
-    }
-    class AuthMiddleware {
-        <<middleware>>
-        +authenticate(req, res, next)
-        +requireRole(...roles)
-        +requireAdmin
-        +requireDeveloper
-        +requireConsent(purpose)
-    }
-    class GoogleStrategy {
-        <<passport>>
-        +verify(accessToken, refreshToken, profile, done)
-    }
-    class AuthUser {
-        <<interface>>
-        +id string
-        +email string
-        +name string
-        +role user|admin|developer
-        +status UserStatus
-    }
-    class Env {
-        <<config>>
-        +JWT_SECRET
-        +JWT_EXPIRY
-        +ADMIN_EMAILS
-        +GOOGLE_CLIENT_ID
-        +FRONTEND_URL
-    }
-    class User {
-        <<model>>
-    }
-
-    AdminGuard ..> AuthProvider : useAuth()
-    AuthProvider ..> ApiClient
-    ApiClient ..> AuthRoutes : HTTP
-    AuthRoutes ..> GoogleStrategy
-    AuthRoutes ..> Env
-    AuthMiddleware ..> AuthUser : sets req.user
-    GoogleStrategy ..> User
-    GoogleStrategy ..> Env
-```
-
-## Data
+## Data sketch
 
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 erDiagram
-    USERS |o--o{ USERS : "roleAssignedBy"
-    USERS {
-        ObjectId _id PK
+    USER {
+        id id PK
         string googleId UK
         string email UK
         string name
-        string avatarUrl
         string role "user | admin | developer"
-        string status "pending | active | suspended | banned"
-        boolean isVerified
-        object notificationPrefs
-        string locale "th | en"
-        ObjectId roleAssignedBy FK
-        date roleAssignedAt
-        date lastLoginAt
-        date deletedAt
+        string status "active | suspended | banned"
     }
 ```
 
-## Findings
+## Design decisions
 
-| Issue | Impact | Suggested fix |
-|---|---|---|
-| `authenticate` reads `status` from the JWT, not from the database | A suspended or banned user keeps access until the token expires (7 days) | Check the database in the middleware, or use short-lived tokens with refresh |
-| JWT passed in the query string on callback and stored in `localStorage` | Token can leak through browser history or logs, and is readable by any XSS | Use an httpOnly cookie |
-| No server-side sign-out | A stolen token works until it expires | Per-user token version |
+- **Google only** — no passwords to store or reset.
+- **JWT (stateless)** — the API does not keep sessions.
+- **First admin** — emails listed in an env variable become `developer` on first sign-in, so the team can bootstrap.
+
+## Open questions
+
+- Store the token in `localStorage` or an httpOnly cookie?
+- When a user is suspended, should existing tokens stop working immediately (needs a DB check per request)?
