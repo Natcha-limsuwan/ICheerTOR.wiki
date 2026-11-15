@@ -11,7 +11,7 @@ Let users use their rights under Thailand's Personal Data Protection Act: give o
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    User(["👤 User"])
+    User(["User"])
 
     subgraph F9["F9 PDPA"]
         UC1(["Give / withdraw consent"])
