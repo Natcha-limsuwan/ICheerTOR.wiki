@@ -11,7 +11,7 @@ Let users find software procurement projects, read what the AI extracted, compar
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    User(["👤 User"])
+    User(["User"])
 
     subgraph F2["F2 TOR Search & Detail"]
         UC1(["Search and filter TORs"])
