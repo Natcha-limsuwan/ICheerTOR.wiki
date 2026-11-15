@@ -11,8 +11,8 @@ AI can misread scans, and government sources can disagree. Give people a way to 
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    User(["👤 User"])
-    Admin(["👤 Admin"])
+    User([" User"])
+    Admin([" Admin"])
 
     subgraph F7["F7 Data Quality Review"]
         UC1(["Report a wrong value"])
