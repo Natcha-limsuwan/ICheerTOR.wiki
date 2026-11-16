@@ -105,5 +105,4 @@ erDiagram
 
 ## Open questions
 
-- Fit-score weights — need to tune with real users.
 - How to match "similar past work" text? (keyword overlap first)
