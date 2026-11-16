@@ -4,7 +4,7 @@
 
 ## Goal
 
-Let users find software procurement projects, read what the AI extracted, compare a few projects, and open the original documents. This feature **only reads** data that F3/F4 produced.
+Let users find software procurement projects, read what the AI extracted, and open the original documents. This feature **only reads** data that F3/F4 produced.
 
 ## Use cases
 
