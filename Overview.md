@@ -1,6 +1,5 @@
 # System Overview
 
-> Status: **design draft** — written before implementation. Names and fields are proposals and may change during development.
 
 ## 1. Problem
 
