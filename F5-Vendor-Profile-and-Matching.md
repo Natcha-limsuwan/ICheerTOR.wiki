@@ -7,7 +7,7 @@
 Users describe their company once. For any TOR, the system answers:
 
 1. **Can we bid?** → eligible / ineligible / incomplete
-2. **How good a fit?** → a score from 0 to 1
+2. **How good a fit?** → a score from 0 to 100
 
 ## Use cases
 
