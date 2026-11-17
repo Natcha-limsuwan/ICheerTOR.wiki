@@ -149,7 +149,4 @@ erDiagram
 - **Red flags come from rules**, not the model's opinion.
 - **Circuit breaker**: stop the run after repeated AI errors to save quota.
 
-## Open questions
 
-- Which Gemini model gives the best cost/accuracy for Thai scans?
-- How to measure accuracy? (proposal: a small hand-labelled "gold set")
