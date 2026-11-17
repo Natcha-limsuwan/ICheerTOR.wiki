@@ -113,7 +113,3 @@ erDiagram
 - **Unknown status = closed.** Hiding a project by mistake is better than showing a closed one as open.
 - **Keyword filter has strong and weak words** so generic words like "ระบบ" alone don't let in non-software projects.
 
-## Open questions
-
-- How often must RSS be polled so we don't miss items (feed only shows ~20)?
-- Use a real scheduler (cron) or a long-running script?
