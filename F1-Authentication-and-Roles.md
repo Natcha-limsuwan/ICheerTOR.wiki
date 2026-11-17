@@ -100,7 +100,4 @@ erDiagram
 - **JWT (stateless)** — the API does not keep sessions.
 - **First admin** — emails listed in an env variable become `developer` on first sign-in, so the team can bootstrap.
 
-## Open questions
 
-- Store the token in `localStorage` or an httpOnly cookie?
-- When a user is suspended, should existing tokens stop working immediately (needs a DB check per request)?
