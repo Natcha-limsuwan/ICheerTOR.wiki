@@ -94,6 +94,3 @@ erDiagram
 - Never notify the same user about the same TOR twice.
 - Email is off by default.
 
-## Open questions
-
-- Add deadline reminders (e.g. 3 days before bids close)?
