@@ -88,7 +88,3 @@ sequenceDiagram
 - **Don't store PDFs.** Ask e-GP for the link when the user clicks.
 - **List returns only summary fields** to keep the page fast; detail returns everything.
 
-## Open questions
-
-- Should TORs that the AI hasn't read yet appear in the list (marked "processing")?
-- Thai full-text search: MongoDB text index or simple escaped regex?
