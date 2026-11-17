@@ -103,6 +103,3 @@ erDiagram
 - **Alternative requirements** (A or B or C) count as one requirement.
 - Reasons are shown in Thai so users understand *why*.
 
-## Open questions
-
-- How to match "similar past work" text? (keyword overlap first)
