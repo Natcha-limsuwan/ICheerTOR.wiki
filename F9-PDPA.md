@@ -71,8 +71,3 @@ erDiagram
 - **Collect as little as possible**: no PDFs stored, no bidder names or tax IDs from government data.
 - **Consent history is append-only** for auditability.
 - Delete requires retyping the email to avoid mistakes.
-
-## Open questions
-
-- Which purposes need consent (profile matching? email alerts?)
-- Hard delete immediately or within 30 days?
