@@ -103,6 +103,3 @@ erDiagram
 - **Never resolve conflicts silently.** Either show users or send to admins.
 - **Every fix is logged** as a correction.
 
-## Open questions
-
-- Should user reports go straight into the admin queue, or need votes first?
