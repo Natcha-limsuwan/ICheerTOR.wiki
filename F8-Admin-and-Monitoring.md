@@ -96,6 +96,3 @@ erDiagram
 - Developer accounts cannot be suspended from the admin panel.
 - Health messages are in plain language so non-developers understand them.
 
-## Open questions
-
-- Should the health page alert someone (email/LINE) when the pipeline stops?
