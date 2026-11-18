@@ -1,6 +1,6 @@
-**[🏠 Home](Home)**
+**[Home](Home)**
 
-**[🗺️ System Overview](Overview)**
+**[System Overview](Overview)**
 
 **Features**
 - [F1 Authentication & Roles](F1-Authentication-and-Roles)
