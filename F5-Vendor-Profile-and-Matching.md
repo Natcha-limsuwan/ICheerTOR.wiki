@@ -14,7 +14,7 @@ Users describe their company once. For any TOR, the system answers:
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    User(["👤 User"])
+    User(["User"])
 
     subgraph F5["F5 Vendor Profile & Matching"]
         UC1(["Create / edit company profile"])
