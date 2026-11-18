@@ -11,8 +11,8 @@ Help users follow projects: save TORs, and get alerts (in-app and optional email
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    User(["👤 User"])
-    Job(["⚙️ Scheduler"])
+    User(["User"])
+    Job(["Scheduler"])
 
     subgraph F6["F6 Bookmarks & Notifications"]
         UC1(["Bookmark a TOR"])
