@@ -11,8 +11,8 @@ AI can misread scans, and government sources can disagree. Give people a way to 
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    User([" User"])
-    Admin([" Admin"])
+    User(["👤 User"])
+    Admin(["👤 Admin"])
 
     subgraph F7["F7 Data Quality Review"]
         UC1(["Report a wrong value"])
@@ -103,3 +103,6 @@ erDiagram
 - **Never resolve conflicts silently.** Either show users or send to admins.
 - **Every fix is logged** as a correction.
 
+## Open questions
+
+- Should user reports go straight into the admin queue, or need votes first?

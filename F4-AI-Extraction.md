@@ -17,7 +17,7 @@ Read each project's document set and fill the TOR with structured data: scope, b
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    Job(["Scheduler"])
+    Job(["⚙️ Scheduler"])
 
     subgraph F4["F4 AI Extraction"]
         UC1(["Extract queued TORs"])
@@ -149,4 +149,7 @@ erDiagram
 - **Red flags come from rules**, not the model's opinion.
 - **Circuit breaker**: stop the run after repeated AI errors to save quota.
 
+## Open questions
 
+- Which Gemini model gives the best cost/accuracy for Thai scans?
+- How to measure accuracy? (proposal: a small hand-labelled "gold set")

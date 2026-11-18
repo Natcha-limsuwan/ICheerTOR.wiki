@@ -1,5 +1,6 @@
-# System Overview
+# System Overview (Blueprint)
 
+> Status: **design draft** — written before implementation. Names and fields are proposals and may change during development.
 
 ## 1. Problem
 
@@ -131,7 +132,95 @@ classDiagram
 
 `MatchResult` is computed on demand, not stored.
 
-## 9. Two states on every TOR
+## 9. Data model (ER, draft)
+
+Planned MongoDB collections and how they relate. Only key fields are shown; each feature page lists the fields it needs.
+
+```mermaid
+%%{init: {'flowchart': {'curve': 'linear'}}}%%
+erDiagram
+    USER ||--o| VENDOR_PROFILE : owns
+    USER ||--o{ BOOKMARK : saves
+    USER ||--o{ NOTIFICATION : receives
+    USER ||--o{ CORRECTION : submits
+    USER ||--o{ CONSENT : gives
+    USER ||--o{ AUDIT_LOG : "acts in"
+
+    BOOKMARK }o--|| TOR : refers
+    NOTIFICATION }o--o| TOR : about
+    CORRECTION }o--|| TOR : fixes
+    RSS_CANDIDATE |o--o| TOR : becomes
+
+    USER {
+        ObjectId _id PK
+        string googleId UK
+        string email UK
+        string role
+        string status
+    }
+    VENDOR_PROFILE {
+        ObjectId _id PK
+        ObjectId userId FK
+        string companyName
+        number registeredCapital
+        array pastContracts "embedded"
+    }
+    TOR {
+        ObjectId _id PK
+        string projectNumber UK
+        string title
+        string phase
+        string status
+        date deadline
+        object parsedData "embedded: qualifications"
+        array redFlags "embedded"
+    }
+    BOOKMARK {
+        ObjectId userId FK
+        ObjectId torId FK
+    }
+    NOTIFICATION {
+        ObjectId userId FK
+        ObjectId torId FK
+        string type
+        date readAt
+    }
+    CORRECTION {
+        ObjectId userId FK
+        ObjectId torId FK
+        string field
+        string status
+    }
+    CONSENT {
+        ObjectId userId FK
+        string purpose
+        boolean granted
+    }
+    AUDIT_LOG {
+        ObjectId adminId FK
+        ObjectId targetUserId FK
+        string action
+    }
+    RSS_CANDIDATE {
+        string projectNumber UK
+        string state
+    }
+```
+
+| Collection | Owner feature | Notes |
+|---|---|---|
+| `users` | F1 | One per Google account |
+| `vendor_profiles` | F5 | Past contracts embedded |
+| `tors` | F3 creates, F4 fills, F7 corrects | Qualifications and red flags embedded |
+| `rss_candidates` | F3 | Items seen in the RSS feed |
+| `bookmarks`, `notifications` | F6 | Unique per user + TOR |
+| `corrections` | F7 | History of every fix |
+| `audit_logs` | F8 | Admin actions |
+| `consents` | F9 | Append-only |
+
+**Embed vs reference:** data read together with its parent and owned by it is embedded (qualifications in a TOR, past contracts in a profile). Data that grows per user or per TOR is its own collection (bookmarks, notifications, corrections).
+
+## 10. Two states on every TOR
 
 A TOR moves through two independent state machines at the same time:
 
@@ -161,13 +250,13 @@ stateDiagram-v2
 - **Phase** comes from government data (F3).
 - **Processing status** is owned by the pipeline (F4).
 
-## 10. API conventions
+## 11. API conventions
 
 - Base path `/api`; every route except sign-in requires `Authorization: Bearer <JWT>`.
 - Success: `{ data, meta? }` · Error: `{ error: { code, message } }`
 - Lists use `page` and `limit`.
 
-## 11. Non-functional goals
+## 12. Non-functional goals
 
 | Goal | Target |
 |---|---|

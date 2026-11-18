@@ -11,8 +11,8 @@ Give admins tools to manage users and roles, see an audit trail, and know whethe
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    Admin(["Admin"])
-    Dev(["Developer"])
+    Admin(["👤 Admin"])
+    Dev(["👤 Developer"])
 
     subgraph F8["F8 Admin & Monitoring"]
         UC1(["List / search users"])
@@ -96,3 +96,6 @@ erDiagram
 - Developer accounts cannot be suspended from the admin panel.
 - Health messages are in plain language so non-developers understand them.
 
+## Open questions
+
+- Should the health page alert someone (email/LINE) when the pipeline stops?

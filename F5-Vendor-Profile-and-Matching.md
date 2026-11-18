@@ -7,14 +7,14 @@
 Users describe their company once. For any TOR, the system answers:
 
 1. **Can we bid?** → eligible / ineligible / incomplete
-2. **How good a fit?** → a score from 0 to 100
+2. **How good a fit?** → a score from 0 to 1
 
 ## Use cases
 
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    User(["User"])
+    User(["👤 User"])
 
     subgraph F5["F5 Vendor Profile & Matching"]
         UC1(["Create / edit company profile"])
@@ -103,3 +103,7 @@ erDiagram
 - **Alternative requirements** (A or B or C) count as one requirement.
 - Reasons are shown in Thai so users understand *why*.
 
+## Open questions
+
+- Fit-score weights — need to tune with real users.
+- How to match "similar past work" text? (keyword overlap first)

@@ -11,7 +11,7 @@ Let users use their rights under Thailand's Personal Data Protection Act: give o
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    User(["User"])
+    User(["👤 User"])
 
     subgraph F9["F9 PDPA"]
         UC1(["Give / withdraw consent"])
@@ -71,3 +71,8 @@ erDiagram
 - **Collect as little as possible**: no PDFs stored, no bidder names or tax IDs from government data.
 - **Consent history is append-only** for auditability.
 - Delete requires retyping the email to avoid mistakes.
+
+## Open questions
+
+- Which purposes need consent (profile matching? email alerts?)
+- Hard delete immediately or within 30 days?

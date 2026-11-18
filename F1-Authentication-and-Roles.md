@@ -17,8 +17,8 @@ Users sign in with their Google account. The backend issues a JWT that the front
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    Guest(["Guest"])
-    User(["User"])
+    Guest(["👤 Guest"])
+    User(["👤 User"])
 
     subgraph F1["F1 Authentication & Roles"]
         UC1(["Sign in with Google"])
@@ -100,4 +100,7 @@ erDiagram
 - **JWT (stateless)** — the API does not keep sessions.
 - **First admin** — emails listed in an env variable become `developer` on first sign-in, so the team can bootstrap.
 
+## Open questions
 
+- Store the token in `localStorage` or an httpOnly cookie?
+- When a user is suspended, should existing tokens stop working immediately (needs a DB check per request)?

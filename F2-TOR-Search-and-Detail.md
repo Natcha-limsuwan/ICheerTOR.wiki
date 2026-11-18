@@ -4,19 +4,20 @@
 
 ## Goal
 
-Let users find software procurement projects, read what the AI extracted, and open the original documents. This feature **only reads** data that F3/F4 produced.
+Let users find software procurement projects, read what the AI extracted, compare a few projects, and open the original documents. This feature **only reads** data that F3/F4 produced.
 
 ## Use cases
 
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    User(["User"])
+    User(["👤 User"])
 
     subgraph F2["F2 TOR Search & Detail"]
         UC1(["Search and filter TORs"])
         UC2(["View TOR detail"])
-        UC3(["Open original documents"])
+        UC3(["Compare TORs"])
+        UC4(["Open original documents"])
     end
 
     EGP[["e-GP"]]
@@ -24,7 +25,8 @@ flowchart LR
     User --- UC1
     User --- UC2
     User --- UC3
-    UC3 --- EGP
+    User --- UC4
+    UC4 --- EGP
 ```
 
 ## API sketch
@@ -88,3 +90,7 @@ sequenceDiagram
 - **Don't store PDFs.** Ask e-GP for the link when the user clicks.
 - **List returns only summary fields** to keep the page fast; detail returns everything.
 
+## Open questions
+
+- Should TORs that the AI hasn't read yet appear in the list (marked "processing")?
+- Thai full-text search: MongoDB text index or simple escaped regex?
