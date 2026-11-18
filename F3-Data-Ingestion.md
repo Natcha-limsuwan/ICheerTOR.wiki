@@ -16,7 +16,7 @@ Find new software procurement projects from government sources and create a TOR 
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    Job(["⚙️ Scheduler"])
+    Job(["Scheduler"])
 
     subgraph F3["F3 Data Ingestion"]
         UC1(["Poll RSS feed"])
