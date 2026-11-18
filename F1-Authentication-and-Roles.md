@@ -17,8 +17,8 @@ Users sign in with their Google account. The backend issues a JWT that the front
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    Guest(["👤 Guest"])
-    User(["👤 User"])
+    Guest(["Guest"])
+    User(["User"])
 
     subgraph F1["F1 Authentication & Roles"]
         UC1(["Sign in with Google"])
