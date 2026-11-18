@@ -17,7 +17,7 @@ Read each project's document set and fill the TOR with structured data: scope, b
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    Job(["⚙️ Scheduler"])
+    Job(["Scheduler"])
 
     subgraph F4["F4 AI Extraction"]
         UC1(["Extract queued TORs"])
