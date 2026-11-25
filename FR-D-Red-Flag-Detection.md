@@ -1,6 +1,6 @@
 # FR-D · Red Flag Detection
 
-> [← Overview](Overview) · Status: design draft
+> [← Overview](Overview)
 
 | Traces to | |
 |---|---|
