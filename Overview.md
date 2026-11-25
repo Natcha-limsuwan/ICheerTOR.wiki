@@ -1,234 +1,174 @@
-# System Overview (Blueprint)
+# System Overview
 
-> Status: **design draft** — written before implementation. Names and fields are proposals and may change during development.
+> Status: **design draft** · Based on **SRS v1.2 (condensed)** · Every design element traces to an SRS ID — see the [Traceability Matrix](Traceability-Matrix).
 
 ## 1. Problem
 
-Software procurement by the Bangkok Metropolitan Administration (BMA) is published across several government systems (e-GP and BMA's egp2). TOR documents are long, often scanned PDFs. Small software companies find it hard to:
+Software procurement by the Bangkok Metropolitan Administration (BMA) is published on e-GP. TORs are long, often scanned PDFs. Software teams struggle to find relevant projects in time, judge whether they qualify, and spot unfair terms while they can still comment.
 
-- discover relevant projects in time, and
-- tell quickly whether they qualify to bid.
+## 2. Core requirements
 
-## 2. Goal
+The SRS defines **four core functional requirements**. Each one is a wiki page, split into sub-features (A.1, A.2 …) that the design and the tracking board refer to.
 
-Build a platform that:
+| FR | Requirement (SRS §6.1, short) | Use case | User story | Wiki page | Sub-features |
+|---|---|---|---|---|---|
+| **FR-A** | Search, filter and sort ingested TOR listings | UC-01 | US-2 | [FR-A Discovery & Search](FR-A-Discovery-and-Search) | A.1 – A.5 |
+| **FR-B** | Parse TORs with an LLM into standard fields with a confidence score | UC-02 | US-1 | [FR-B Parsing & Detail View](FR-B-Parsing-and-Detail-View) | B.1 – B.5 |
+| **FR-C** | Match company profile against TOR qualifications, show failing criteria | UC-03 | US-5 | [FR-C Qualification Matching](FR-C-Qualification-Matching) | C.1 – C.4 |
+| **FR-D** | Flag clauses in public hearing with a reason and recommended action | UC-04 | US-19 | [FR-D Red-Flag Detection](FR-D-Red-Flag-Detection) | D.1 – D.4 |
 
-1. **Collects** new procurement announcements automatically and keeps only software work.
-2. **Reads** each TOR with AI and stores the key facts in a structured form.
-3. **Lets users** search, read summaries, check eligibility against their company profile, and follow projects.
-4. **Lets admins** check data quality and manage users.
+**Supporting functions** (SRS §4.2) have no FR of their own; they trace to NFRs instead and live on [Supporting Functions](Supporting-Functions) (S.1 – S.6).
 
-## 3. Actors
+## 3. Scope (SRS §1.2)
 
-| Actor | Description |
+| In scope | Out of scope |
 |---|---|
-| Guest | Not signed in; can only sign in |
-| User | A software company looking for projects |
-| Admin | Manages users and reviews data quality |
-| Developer | Admin with full role control |
-| Pipeline (scheduler) | Background jobs that collect and read TORs |
+| Scraping software-related TORs from BMA / e-GP | Bid submission or any payment |
+| LLM parsing into structured fields | Vendor–agency negotiation |
+| Company profile + qualification matching | Storing submitted bid documents |
+| Red-flag detection in the public-hearing phase | Legal advice or outcome guarantees |
+| Search, filter, comparison | Non-software procurement |
+| Bookmarks and deadline tracking | Native mobile apps (web only for MVP) |
+| Source links and official-portal hand-off | |
+| PDPA self-service | |
 
-## 4. Features
+## 4. Actors (SRS §2.2)
 
-| # | Feature | Main actor | One-line goal |
-|---|---|---|---|
-| F1 | [Authentication & Roles](F1-Authentication-and-Roles) | Everyone | Sign in with Google, role-based access |
-| F2 | [TOR Search & Detail](F2-TOR-Search-and-Detail) | User | Find and understand projects |
-| F3 | [Data Ingestion](F3-Data-Ingestion) | Pipeline | Bring new announcements into the system |
-| F4 | [AI Extraction](F4-AI-Extraction) | Pipeline | Turn TOR documents into structured data |
-| F5 | [Vendor Profile & Matching](F5-Vendor-Profile-and-Matching) | User | "Can my company bid on this?" |
-| F6 | [Bookmarks & Notifications](F6-Bookmarks-and-Notifications) | User | Follow projects and get alerted |
-| F7 | [Data Quality Review](F7-Data-Quality-Review) | Admin | Catch and fix wrong data |
-| F8 | [Admin & Monitoring](F8-Admin-and-Monitoring) | Admin | Manage users, watch the pipeline |
-| F9 | [PDPA](F9-PDPA) | User | Consent, export and delete personal data |
+| Actor | Uses |
+|---|---|
+| Software Team (primary user) | FR-A, FR-B, FR-C, FR-D, S.1–S.4, S.6 |
+| System Administrator | S.5, review queue in B.5 |
+| Platform / Product Owner | Usage and health views in S.5 |
+| Scheduler (system) | A.1 ingestion, B.1–B.3 parsing |
 
-## 5. How data will flow
+## 5. Core loop
 
-```mermaid
-%%{init: {'flowchart': {'curve': 'linear'}}}%%
-flowchart TB
-    SRC["Government sources<br/>e-GP · egp2"] --> F3["F3 Ingestion<br/>collect + filter"]
-    F3 --> P[("TOR<br/>pending")]
-    P --> F4["F4 AI Extraction<br/>read + validate"]
-    F4 --> C[("TOR<br/>ready")]
-    C --> API["REST API"]
-    API --> U["User features<br/>F1 F2 F5 F6 F9"]
-    API --> A["Admin features<br/>F7 F8"]
-```
-
-## 6. Proposed architecture
+The SRS core loop is **search → view → check match → check red flags → act** (§5.1). Each step is one FR:
 
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    B["Browser"] --> FE["Frontend<br/>Next.js"]
-    FE -->|"REST + JWT"| BE["Backend API<br/>Express + TypeScript"]
-    BE --> DB[("MongoDB")]
-    BE --> G["Google OAuth"]
-
-    GOV["e-GP / egp2"] --> JOBS["Pipeline jobs<br/>(scripts / scheduler)"]
-    AI["Vertex AI<br/>Gemini"] <--> JOBS
-    JOBS --> DB
+    A["Search<br/>FR-A · UC-01"] --> B["View detail<br/>FR-B · UC-02"]
+    B --> C["Check match<br/>FR-C · UC-03"]
+    B --> D["Check red flags<br/>FR-D · UC-04"]
+    C --> E["Act<br/>bookmark / go to portal<br/>S.3 · S.4"]
+    D --> E
 ```
 
-**Key decisions**
-
-- The API **never calls the AI directly**. Reading a TOR is slow and costs money, so it runs as a background job and the API only reads stored results.
-- One shared database; the web app and the pipeline are separate processes.
-- Everything runs in Docker Compose (frontend, backend, mongo, tools).
-
-### Proposed stack
-
-| Layer | Choice |
-|---|---|
-| Frontend | Next.js + MUI + Tailwind |
-| Backend | Node.js + Express + TypeScript |
-| Auth | Google OAuth 2.0 + JWT |
-| Database | MongoDB + Mongoose |
-| AI | Google Vertex AI (Gemini) |
-| Email | SMTP (Nodemailer) |
-| CI/CD | GitHub Actions + Docker |
-
-## 7. Backend layering
+## 6. How data flows
 
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart TB
-    R["routes<br/>HTTP endpoints"] --> M["middleware<br/>auth, roles"]
-    R --> S["services<br/>business logic"]
-    J["jobs / scripts"] --> S
-    S --> MO["models<br/>Mongoose schemas"]
-    MO --> DB[("MongoDB")]
+    SRC["e-GP / BMA portals"] --> A1["A.1 Ingestion<br/>scrape + filter + phase"]
+    A1 --> P[("TOR · pending")]
+    P --> B["B.1–B.3 Parsing<br/>LLM + validation"]
+    B --> DR["D.2 Red-flag rules"]
+    DR --> R[("TOR · parsed")]
+    R --> API["REST API"]
+    API --> FA["FR-A list"] & FB["FR-B detail"] & FC["FR-C match"] & FD["FR-D flags"]
 ```
 
-Rule: routes stay thin, logic lives in services, only models touch the database.
-
-## 8. Core domain (draft)
+## 7. Architecture
 
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
-classDiagram
-    direction LR
-    class User
-    class VendorProfile
-    class TOR
-    class Qualification
-    class RedFlag
-    class Bookmark
-    class Notification
-    class MatchResult {
-        <<computed>>
-    }
+flowchart LR
+    Browser["Browser"] --> FE["Frontend<br/>Next.js"]
+    FE -->|"REST + JWT"| BE["Backend API<br/>Express + TypeScript"]
+    BE --> DB[("MongoDB")]
+    BE --> G["Google OAuth"]
 
-    User "1" --> "0..1" VendorProfile
-    User "1" --> "*" Bookmark
-    User "1" --> "*" Notification
-    Bookmark "*" --> "1" TOR
-    TOR "1" *-- "*" Qualification
-    TOR "1" *-- "*" RedFlag
-    VendorProfile ..> MatchResult
-    Qualification ..> MatchResult
+    GOV["e-GP / BMA"] --> JOBS["Pipeline jobs<br/>scrape + parse"]
+    AI["External LLM<br/>Vertex AI"] <--> JOBS
+    JOBS --> DB
 ```
 
-`MatchResult` is computed on demand, not stored.
+| Decision | Why | Traces to |
+|---|---|---|
+| Parsing runs in background jobs, never inside an API request | LLM calls are slow and paid | NFR-P2, NFR-P3 |
+| MongoDB status field + lock acts as the job queue | Small volume, no extra broker | NFR-P3, NFR-SC1 |
+| One scraper adapter per source | Add a portal without touching core logic | NFR-M1 |
+| Rate-limited, robots.txt-aware scraping | Legal compliance | NFR-LG1 |
+| Google OAuth + JWT on every user route | Authentication before user data | NFR-S1 |
+| HTTPS everywhere | Data in transit | NFR-S3 |
 
-## 9. Data model (ER, draft)
+### Backend layers
 
-Planned MongoDB collections and how they relate. Only key fields are shown; each feature page lists the fields it needs.
+```mermaid
+%%{init: {'flowchart': {'curve': 'linear'}}}%%
+flowchart TB
+    R["routes<br/>HTTP endpoints"] --> M["middleware<br/>auth · ownership · consent"]
+    R --> S["services<br/>search · parse · match · rules"]
+    J["pipeline jobs"] --> S
+    S --> MO["models"]
+    MO --> DB[("MongoDB")]
+```
+
+## 8. Data model (draft)
 
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 erDiagram
-    USER ||--o| VENDOR_PROFILE : owns
+    USER ||--o| COMPANY_PROFILE : owns
     USER ||--o{ BOOKMARK : saves
-    USER ||--o{ NOTIFICATION : receives
-    USER ||--o{ CORRECTION : submits
     USER ||--o{ CONSENT : gives
-    USER ||--o{ AUDIT_LOG : "acts in"
-
     BOOKMARK }o--|| TOR : refers
-    NOTIFICATION }o--o| TOR : about
-    CORRECTION }o--|| TOR : fixes
-    RSS_CANDIDATE |o--o| TOR : becomes
+    TOR ||--|| PARSED_FIELDS : has
+    PARSED_FIELDS ||--o{ QUALIFICATION : lists
+    TOR ||--o{ RED_FLAG : has
+    TOR ||--o{ CORRECTION : "fixed by"
 
     USER {
         ObjectId _id PK
         string googleId UK
-        string email UK
         string role
-        string status
     }
-    VENDOR_PROFILE {
-        ObjectId _id PK
+    COMPANY_PROFILE {
         ObjectId userId FK
-        string companyName
         number registeredCapital
-        array pastContracts "embedded"
+        array pastContracts
     }
     TOR {
         ObjectId _id PK
         string projectNumber UK
-        string title
         string phase
-        string status
+        string parseStatus
         date deadline
-        object parsedData "embedded: qualifications"
-        array redFlags "embedded"
     }
-    BOOKMARK {
-        ObjectId userId FK
-        ObjectId torId FK
+    PARSED_FIELDS {
+        object scopeOfWork "value + confidence"
+        object medianPrice "value + confidence"
+        object evaluationCriteria "value + confidence"
     }
-    NOTIFICATION {
-        ObjectId userId FK
-        ObjectId torId FK
+    QUALIFICATION {
+        string text
         string type
-        date readAt
+        number minValue
+        number confidence
     }
-    CORRECTION {
-        ObjectId userId FK
-        ObjectId torId FK
-        string field
-        string status
-    }
-    CONSENT {
-        ObjectId userId FK
-        string purpose
-        boolean granted
-    }
-    AUDIT_LOG {
-        ObjectId adminId FK
-        ObjectId targetUserId FK
-        string action
-    }
-    RSS_CANDIDATE {
-        string projectNumber UK
-        string state
+    RED_FLAG {
+        string ruleId
+        string reason
+        string recommendedAction
     }
 ```
 
-| Collection | Owner feature | Notes |
-|---|---|---|
-| `users` | F1 | One per Google account |
-| `vendor_profiles` | F5 | Past contracts embedded |
-| `tors` | F3 creates, F4 fills, F7 corrects | Qualifications and red flags embedded |
-| `rss_candidates` | F3 | Items seen in the RSS feed |
-| `bookmarks`, `notifications` | F6 | Unique per user + TOR |
-| `corrections` | F7 | History of every fix |
-| `audit_logs` | F8 | Admin actions |
-| `consents` | F9 | Append-only |
+| Collection / part | Serves |
+|---|---|
+| `tors` (+ embedded parsed fields, qualifications, red flags) | FR-A, FR-B, FR-C, FR-D |
+| `company_profiles` | FR-C via S.2 |
+| `corrections` | FR-B (B.5) |
+| `bookmarks` | S.3 |
+| `users`, `consents`, `access_logs` | S.1, S.6 |
 
-**Embed vs reference:** data read together with its parent and owned by it is embedded (qualifications in a TOR, past contracts in a profile). Data that grows per user or per TOR is its own collection (bookmarks, notifications, corrections).
-
-## 10. Two states on every TOR
-
-A TOR moves through two independent state machines at the same time:
+## 9. Two states on every TOR
 
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 stateDiagram-v2
     state TOR {
-        state "Procurement phase" as Phase {
+        state "Procurement phase (A.1)" as Phase {
             direction LR
             [*] --> public_hearing
             public_hearing --> bidding
@@ -236,32 +176,21 @@ stateDiagram-v2
             bidding --> cancelled
         }
         --
-        state "AI processing" as Proc {
+        state "Parse status (B.2)" as Proc {
             direction LR
             [*] --> pending
             pending --> processing
-            processing --> completed
+            processing --> parsed
             processing --> failed
             failed --> pending
         }
     }
 ```
 
-- **Phase** comes from government data (F3).
-- **Processing status** is owned by the pipeline (F4).
+`public_hearing` is the gate for FR-D. `parsed` is the gate for FR-B detail, FR-C and FR-D.
 
-## 11. API conventions
+## 10. API conventions
 
-- Base path `/api`; every route except sign-in requires `Authorization: Bearer <JWT>`.
-- Success: `{ data, meta? }` · Error: `{ error: { code, message } }`
-- Lists use `page` and `limit`.
-
-## 12. Non-functional goals
-
-| Goal | Target |
-|---|---|
-| Freshness | New announcements appear within ~15 minutes in office hours |
-| Correctness | Never show a closed project as open |
-| Cost | AI reads each TOR once; re-read only if the file changes |
-| Privacy | Store minimal personal data; follow PDPA |
-| Transparency | Show users when data may need checking |
+- Base path `/api`; every user route requires `Authorization: Bearer <JWT>` (NFR-S1).
+- Success `{ data, meta? }` · Error `{ error: { code, message } }`.
+- Users can read or change only records they own (NFR-S2).
