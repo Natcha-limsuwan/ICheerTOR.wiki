@@ -1,6 +1,6 @@
 # FR-A · TOR Discovery & Search
 
-> [← Overview](Overview) · Status: design draft
+> [← Overview](Overview)
 
 | Traces to | |
 |---|---|
