@@ -8,7 +8,7 @@ Software procurement by the Bangkok Metropolitan Administration (BMA) is publish
 
 The SRS defines **four core functional requirements**. Each one is a wiki page, split into sub-features (A.1, A.2 …) that the design and the tracking board refer to.
 
-| FR | Requirement (SRS Section 6.1, short) | Use case | User story | Wiki page | Sub-features |
+| FR | Requirement (SRS Section 6.1) | Use case | User story | Wiki page | Sub-features |
 |---|---|---|---|---|---|
 | **FR-A** | Search, filter and sort ingested TOR listings | UC-01 | US-2 | [FR-A Discovery & Search](FR-A-Discovery-and-Search) | A.1 – A.5 |
 | **FR-B** | Parse TORs with an LLM into standard fields with a confidence score | UC-02 | US-1 | [FR-B Parsing & Detail View](FR-B-Parsing-and-Detail-View) | B.1 – B.5 |
