@@ -1,4 +1,4 @@
-# FR-D · Unfair Terms ("Red Flag") Detection
+# FR-D · Red Flag Detection
 
 > [← Overview](Overview) · Status: design draft
 
