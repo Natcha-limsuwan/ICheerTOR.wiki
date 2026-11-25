@@ -2,8 +2,6 @@
 
 > [← Overview](Overview)
 
-The SRS lists these as necessary but non-differentiating functions (§4.2). They have **no FR of their own**; each traces to the NFRs that constrain it and to the FR it supports.
-
 | ID | Function (SRS §4.2) | Traces to | Supports |
 |---|---|---|---|
 | [S.1](#s1-authentication) | Authentication | NFR-S1, NFR-S3 | All FRs |
