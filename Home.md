@@ -3,8 +3,6 @@
 **I Cheer TOR** (Bangkok Software Procurement Tracker) is a civic-tech platform that collects BMA software procurement announcements, parses each TOR with an LLM, checks a team's eligibility, and flags unfair terms during public hearing.
 
 
-## Start here
-
 1. **[System Overview](Overview)** — problem, scope, architecture, data model
 2. **Core requirements**
 
