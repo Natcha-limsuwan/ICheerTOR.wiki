@@ -1,6 +1,6 @@
 # FR-B · LLM-Powered TOR Parsing & Detail View
 
-> [← Overview](Overview) · Status: design draft
+> [← Overview](Overview) 
 
 | Traces to | |
 |---|---|
