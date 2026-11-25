@@ -1,6 +1,6 @@
 # FR-C · Qualification Matching
 
-> [← Overview](Overview) · Status: design draft
+> [← Overview](Overview)
 
 | Traces to | |
 |---|---|
