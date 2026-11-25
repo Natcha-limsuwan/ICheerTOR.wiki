@@ -8,12 +8,12 @@
 | Feature | Features-D: Unfair Terms ("Red Flag") Detection |
 | Use case | UC-04 View Red Flags |
 | User story | US-19 |
-| Other SRS refs | §8.1 Open Issue #3 |
+| Other SRS refs | Section 8.1 Open Issue #3 |
 | Depends on | FR-A (phase), FR-B (parsed clauses), [S.4](Supporting-Functions#s4-source-hand-off) (official channel link) |
 
 ## Requirement
 
-> **FR-D** — Evaluate parsed TOR clauses during the public-hearing phase and present, for each flagged clause, the reason it was flagged and a recommended action. *(SRS §6.1)*
+> **FR-D** — Evaluate parsed TOR clauses during the public-hearing phase and present, for each flagged clause, the reason it was flagged and a recommended action. *(SRS Section 6.1)*
 
 ### Breakdown
 
