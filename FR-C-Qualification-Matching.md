@@ -31,7 +31,7 @@
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    Team(["👤 Software Team"])
+    Team(["Software Team"])
 
     subgraph FRC["FR-C Qualification Matching"]
         UC3(["UC-03 View qualification match"])
@@ -165,7 +165,3 @@ erDiagram
 | Gap shown as an amount, not just "fail" | FR-C.4 |
 | Users only ever match against their own profile | NFR-S2 |
 
-## Open questions
-
-- How to compare "similar past work" text (keyword overlap first?).
-- Score weights for C.4 need tuning with real users.
