@@ -1,8 +1,6 @@
 # Traceability Matrix
 
-> [← Overview](Overview) · Source: **SRS v1.2 (condensed)**
-
-Use this page to go **forward** (SRS → design) or **backward** (design → SRS). Every wiki section, board task and PR should name one of these IDs.
+> [← Overview](Overview)
 
 ## 1. Forward: FR → design
 
