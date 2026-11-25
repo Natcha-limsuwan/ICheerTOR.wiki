@@ -33,8 +33,8 @@ Clause IDs below are wiki-level splits of the one SRS sentence, so each piece ca
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    Team(["👤 Software Team"])
-    Job(["⚙️ Scheduler"])
+    Team(["Software Team"])
+    Job(["Scheduler"])
 
     subgraph FRA["FR-A Discovery & Search"]
         UC1(["UC-01 Search and filter<br/>TOR opportunities"])
