@@ -7,8 +7,8 @@
 | [S.1](#s1-authentication) | Authentication | NFR-S1, NFR-S3 | All FRs |
 | [S.2](#s2-company-profile) | Company Profile Management | NFR-S2, NFR-U3, NFR-PD1 | FR-C |
 | [S.3](#s3-bookmarks-and-deadline-reminders) | Bookmarking + deadline reminders | NFR-U3 | FR-A, FR-D |
-| [S.4](#s4-source-hand-off) | Source Hand-off | §1.2 scope | FR-B, FR-D |
-| [S.5](#s5-admin-account-category-and-health) | Admin Account & Category Management | NFR-PD4, §3 admin concerns | FR-A, FR-B |
+| [S.4](#s4-source-hand-off) | Source Hand-off | Section 1.2 scope | FR-B, FR-D |
+| [S.5](#s5-admin-account-category-and-health) | Admin Account & Category Management | NFR-PD4, Section 3 admin concerns | FR-A, FR-B |
 | [S.6](#s6-pdpa-self-service) | PDPA Self-Service | NFR-PD1 – NFR-PD4 | — |
 
 ## Use cases
@@ -87,7 +87,7 @@ daily job reminders():
 
 ## S.4 Source hand-off
 
-**Traces to:** SRS §1.2 ("source transparency with outbound links") · used by B.4 and D.4
+**Traces to:** SRS Section 1.2 ("source transparency with outbound links") · used by B.4 and D.4
 
 - Link to the original announcement on the source portal.
 - Link to the official portal for bid submission / public-hearing feedback.
@@ -97,7 +97,7 @@ No bid or feedback is submitted on the platform (out of scope).
 
 ## S.5 Admin account, category and health
 
-**Traces to:** NFR-PD4 · SRS §3 (admin: scraper failure detection, parsing error rates)
+**Traces to:** NFR-PD4 · SRS Section 3 (admin: scraper failure detection, parsing error rates)
 
 | Method | Path | Purpose |
 |---|---|---|
