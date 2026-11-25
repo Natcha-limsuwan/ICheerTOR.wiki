@@ -9,11 +9,11 @@
 | Use case | UC-02 View TOR Details |
 | User story | US-1 |
 | NFRs | NFR-P1, NFR-P2, NFR-P3, NFR-A1, NFR-LO1 |
-| Other SRS refs | §8.1 Open Issue #1 (LLM provider), §8.2 Assumption #2 (confidence + corrections) |
+| Other SRS refs | Section 8.1 Open Issue #1 (LLM provider), Section 8.2 Assumption #2 (confidence + corrections) |
 
 ## Requirement
 
-> **FR-B** — Parse scraped TOR documents using an external LLM API into standardized fields: Scope of Work, Qualifications, Median Price, and Evaluation Criteria, with a confidence score per field. *(SRS §6.1)*
+> **FR-B** — Parse scraped TOR documents using an external LLM API into standardized fields: Scope of Work, Qualifications, Median Price, and Evaluation Criteria, with a confidence score per field. *(SRS Section 6.1)*
 
 ### Breakdown
 
@@ -109,7 +109,7 @@ validate(result, docs):
 
 ### B.5 Correction and review
 
-**Satisfies:** SRS §8.2 Assumption #2 mitigation ("allow corrections")
+**Satisfies:** SRS Section 8.2 Assumption #2 mitigation ("allow corrections")
 
 | Method | Path | Purpose |
 |---|---|---|
