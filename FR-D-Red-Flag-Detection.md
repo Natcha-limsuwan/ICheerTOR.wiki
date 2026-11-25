@@ -31,7 +31,7 @@
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    Team(["👤 Software Team"])
+    Team(["Software Team"])
 
     subgraph FRD["FR-D Red-Flag Detection"]
         UC4(["UC-04 View red flags"])
@@ -155,7 +155,4 @@ erDiagram
 | Rules stored as data, so domain experts can tune them | Open Issue #3 |
 | Panel gated by phase, not hidden data | FR-D.2 |
 
-## Open questions
 
-- SRS Open Issue #3: run workshops with procurement experts to fix the rule set before development.
-- Should flags outside the hearing window still be visible as information?
