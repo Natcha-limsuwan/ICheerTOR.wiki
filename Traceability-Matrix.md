@@ -37,7 +37,7 @@ Every sub-feature traces to at least one SRS item. None is orphaned.
 | A.2 Search, filter and sort | FR-A.2, FR-A.3, FR-A.5, NFR-LO1 |
 | A.3 Eligibility filter | FR-A.4 |
 | A.4 Result list and empty state | UC-01 step 3, UC-01 A1, NFR-U1 |
-| A.5 Side-by-side comparison | §1.2 scope only ⚠️ |
+| A.5 Side-by-side comparison | §1.2 scope only|
 | B.1 Document preparation | FR-B.1, NFR-P2 |
 | B.2 LLM extraction | FR-B.1, FR-B.2, FR-B.3, NFR-P3 |
 | B.3 Validation | FR-B.3 |
