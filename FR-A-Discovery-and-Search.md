@@ -12,7 +12,7 @@
 
 ## Requirement
 
-> **FR-A** — Search, filter, and sort ingested TOR listings by agency, budget/median price, tech stack, posting date, and eligibility status. *(SRS §6.1)*
+> **FR-A** — Search, filter, and sort ingested TOR listings by agency, budget/median price, tech stack, posting date, and eligibility status. *(SRS Section6.1)*
 
 ### Breakdown
 
@@ -114,7 +114,7 @@ Without a company profile the filter is disabled and the UI links to profile set
 
 ### A.5 Side-by-side comparison
 
-**Satisfies:** SRS §1.2 scope only — **no FR covers it** (see [gaps](Traceability-Matrix#4-gaps))
+**Satisfies:** SRS Section1.2 scope only — **no FR covers it** (see [gaps](Traceability-Matrix#4-gaps))
 
 `/compare?ids=a,b,c` shows up to three TORs' parsed fields in columns.
 
