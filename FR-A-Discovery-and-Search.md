@@ -171,7 +171,4 @@ erDiagram
 | Unknown procurement status is shown as closed | FR-A.1, UC-01 |
 | List returns only summary fields | NFR-P3, NFR-SC1 |
 
-## Open questions
 
-- Poll interval that never misses RSS items (the feed shows only the latest ~20).
-- SRS Open Issue #2: legal review of portal terms of use.
