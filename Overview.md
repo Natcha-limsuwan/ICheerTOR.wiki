@@ -1,7 +1,5 @@
 # System Overview
 
-> Status: **design draft** · Based on **SRS v1.2 (condensed)** · Every design element traces to an SRS ID — see the [Traceability Matrix](Traceability-Matrix).
-
 ## 1. Problem
 
 Software procurement by the Bangkok Metropolitan Administration (BMA) is published on e-GP. TORs are long, often scanned PDFs. Software teams struggle to find relevant projects in time, judge whether they qualify, and spot unfair terms while they can still comment.
