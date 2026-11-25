@@ -13,7 +13,7 @@
 
 ## Requirement
 
-> **FR-C** — Cross-reference the team's company profile with parsed TOR qualification criteria to display eligibility/disqualification status, including which specific criteria fail. *(SRS §6.1)*
+> **FR-C** — Cross-reference the team's company profile with parsed TOR qualification criteria to display eligibility/disqualification status, including which specific criteria fail. *(SRS Section 6.1)*
 
 ### Breakdown
 
