@@ -37,12 +37,12 @@ Every sub-feature traces to at least one SRS item. None is orphaned.
 | A.2 Search, filter and sort | FR-A.2, FR-A.3, FR-A.5, NFR-LO1 |
 | A.3 Eligibility filter | FR-A.4 |
 | A.4 Result list and empty state | UC-01 step 3, UC-01 A1, NFR-U1 |
-| A.5 Side-by-side comparison | §1.2 scope only|
+| A.5 Side-by-side comparison | Section1.2 scope only|
 | B.1 Document preparation | FR-B.1, NFR-P2 |
 | B.2 LLM extraction | FR-B.1, FR-B.2, FR-B.3, NFR-P3 |
 | B.3 Validation | FR-B.3 |
 | B.4 TOR detail view | FR-B.2, FR-B.3, UC-02, UC-02 A1, NFR-P1, NFR-LO1 |
-| B.5 Correction and review | §8.2 Assumption #2 |
+| B.5 Correction and review | Section8.2 Assumption #2 |
 | C.1 Profile readiness | FR-C.1, UC-03 A1, NFR-U2 |
 | C.2 Criterion evaluation | FR-C.2 |
 | C.3 Eligibility result and gap view | FR-C.3, FR-C.4 |
@@ -54,7 +54,7 @@ Every sub-feature traces to at least one SRS item. None is orphaned.
 | S.1 Authentication | NFR-S1, NFR-S3 |
 | S.2 Company profile | NFR-S2, NFR-U3, NFR-PD1 |
 | S.3 Bookmarks and reminders | NFR-U3, §1.2 scope |
-| S.4 Source hand-off | §1.2 scope |
+| S.4 Source hand-off | Section1.2 scope |
 | S.5 Admin, categories, health | NFR-PD4, §3 admin concerns |
 | S.6 PDPA self-service | NFR-PD1 – NFR-PD4 |
 
@@ -67,7 +67,7 @@ Every sub-feature traces to at least one SRS item. None is orphaned.
 | NFR-P3 50 concurrent users, queue-based | B.2 job queue, [Overview §7](Overview#7-architecture) |
 | NFR-S1 Authentication first | S.1 |
 | NFR-S2 Own records only | S.2, C.1 |
-| NFR-S3 HTTPS / TLS | S.1, Overview §7 |
+| NFR-S3 HTTPS / TLS | S.1, Overview Section7 |
 | NFR-PD1 Consent + privacy notice | S.6, S.2 |
 | NFR-PD2 Access, export, delete | S.6 |
 | NFR-PD3 Retention + minimisation | S.6 |
@@ -76,7 +76,7 @@ Every sub-feature traces to at least one SRS item. None is orphaned.
 | NFR-U2 First-time match without docs | C.1, C.3 |
 | NFR-U3 Common actions in ≤ 2 interactions | S.2, S.3 |
 | NFR-A1 Reliable store / retrieve | B.2, Overview §8 |
-| NFR-SC1 1,000 users / 2,000 TORs | Overview §7 |
+| NFR-SC1 1,000 users / 2,000 TORs | Overview Section7 |
 | NFR-CO1 Latest two browser versions | Frontend (not feature-specific) |
 | NFR-M1 Per-source scraper adapters | A.1 |
 | NFR-LO1 Thai/English, Buddhist Era, ฿ | A.2, B.4 |
@@ -86,9 +86,9 @@ Every sub-feature traces to at least one SRS item. None is orphaned.
 
 | Item | Status | Suggested fix |
 |---|---|---|
-| Side-by-side comparison (A.5) | In SRS scope §1.2, no FR | Add to FR-A in the SRS, or mark A.5 as stretch |
-| Notifications (in-app / email) | In SRS §2.1 "what it does", no FR or supporting function | Keep only as S.3 deadline reminders, or add to §4.2 |
-| Data correction (B.5) | Only an assumption mitigation (§8.2) | Accept, or add a clause to FR-B |
+| Side-by-side comparison (A.5) | In SRS scope Section 1.2, no FR | Add to FR-A in the SRS, or mark A.5 as stretch |
+| Notifications (in-app / email) | In SRS Section2.1 "what it does", no FR or supporting function | Keep only as S.3 deadline reminders, or add to Section 4.2 |
+| Data correction (B.5) | Only an assumption mitigation (Section 8.2) | Accept, or add a clause to FR-B |
 | Red-flag rule set (D.2) | Open Issue #3 | Workshop before D.2 development |
 
 ## 5. SRS consistency notes
@@ -97,7 +97,7 @@ Found while tracing; worth fixing in the next SRS revision.
 
 | Where | Issue |
 |---|---|
-| §4.1 intro | Says "five capabilities" and refers to "Section 4 / 7 / 6"; there are four features, and FRs are in §6, UCs in §5 |
+| §4.1 intro | Says "five capabilities" and refers to "Section 4 / 7 / 6"; there are four features, and FRs are in Section 6, UCs in Section 5 |
 | UC-01 step 4 | Points to UC-03 for TOR details; details are UC-02 |
 | UC-02 step 3 | Points to UC-04 (match) and UC-05 (red flags); they are UC-03 and UC-04 |
 | UC-04 step 3 | Points to UC-08 (feedback), which is not defined |
