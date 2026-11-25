@@ -30,9 +30,9 @@
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    Team(["👤 Software Team"])
-    Admin(["👤 Administrator"])
-    Job(["⚙️ Scheduler"])
+    Team(["Software Team"])
+    Admin(["Administrator"])
+    Job(["Scheduler"])
 
     subgraph FRB["FR-B Parsing & Detail View"]
         UC2(["UC-02 View TOR details"])
@@ -196,7 +196,4 @@ erDiagram
 | Code beats LLM for fixed e-GP form fields | FR-B.3 |
 | Low-confidence data is shown with a notice, not hidden | UC-02 A1 |
 
-## Open questions
 
-- SRS Open Issue #1: final LLM provider and model for Thai scans.
-- How to measure accuracy (proposal: a small hand-labelled gold set).
