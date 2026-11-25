@@ -5,7 +5,7 @@
 | Traces to | |
 |---|---|
 | Requirement | **FR-D** |
-| Feature | Features-D: Unfair Terms ("Red Flag") Detection |
+| Feature | Features-D: Red Flag Detection |
 | Use case | UC-04 View Red Flags |
 | User story | US-19 |
 | Other SRS refs | Section 8.1 Open Issue #3 |
