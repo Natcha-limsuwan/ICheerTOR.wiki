@@ -8,16 +8,16 @@ Software procurement by the Bangkok Metropolitan Administration (BMA) is publish
 
 The SRS defines **four core functional requirements**. Each one is a wiki page, split into sub-features (A.1, A.2 …) that the design and the tracking board refer to.
 
-| FR | Requirement (SRS §6.1, short) | Use case | User story | Wiki page | Sub-features |
+| FR | Requirement (SRS Section 6.1, short) | Use case | User story | Wiki page | Sub-features |
 |---|---|---|---|---|---|
 | **FR-A** | Search, filter and sort ingested TOR listings | UC-01 | US-2 | [FR-A Discovery & Search](FR-A-Discovery-and-Search) | A.1 – A.5 |
 | **FR-B** | Parse TORs with an LLM into standard fields with a confidence score | UC-02 | US-1 | [FR-B Parsing & Detail View](FR-B-Parsing-and-Detail-View) | B.1 – B.5 |
 | **FR-C** | Match company profile against TOR qualifications, show failing criteria | UC-03 | US-5 | [FR-C Qualification Matching](FR-C-Qualification-Matching) | C.1 – C.4 |
 | **FR-D** | Flag clauses in public hearing with a reason and recommended action | UC-04 | US-19 | [FR-D Red-Flag Detection](FR-D-Red-Flag-Detection) | D.1 – D.4 |
 
-**Supporting functions** (SRS §4.2) have no FR of their own; they trace to NFRs instead and live on [Supporting Functions](Supporting-Functions) (S.1 – S.6).
+**Supporting functions** (SRS Section 4.2) have no FR of their own; they trace to NFRs instead and live on [Supporting Functions](Supporting-Functions) (S.1 – S.6).
 
-## 3. Scope (SRS §1.2)
+## 3. Scope (SRS Section 1.2)
 
 | In scope | Out of scope |
 |---|---|
@@ -30,7 +30,7 @@ The SRS defines **four core functional requirements**. Each one is a wiki page, 
 | Source links and official-portal hand-off | |
 | PDPA self-service | |
 
-## 4. Actors (SRS §2.2)
+## 4. Actors (SRS Section 2.2)
 
 | Actor | Uses |
 |---|---|
@@ -41,7 +41,7 @@ The SRS defines **four core functional requirements**. Each one is a wiki page, 
 
 ## 5. Core loop
 
-The SRS core loop is **search → view → check match → check red flags → act** (§5.1). Each step is one FR:
+The SRS core loop is **search → view → check match → check red flags → act** (Section 5.1). Each step is one FR:
 
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
