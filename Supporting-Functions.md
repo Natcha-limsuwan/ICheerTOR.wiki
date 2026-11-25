@@ -1,6 +1,6 @@
 # Supporting Functions
 
-> [← Overview](Overview) · Status: design draft
+> [← Overview](Overview)
 
 The SRS lists these as necessary but non-differentiating functions (§4.2). They have **no FR of their own**; each traces to the NFRs that constrain it and to the FR it supports.
 
@@ -18,8 +18,8 @@ The SRS lists these as necessary but non-differentiating functions (§4.2). They
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    Team(["👤 Software Team"])
-    Admin(["👤 Administrator"])
+    Team(["Software Team"])
+    Admin(["Administrator"])
 
     subgraph SUP["Supporting functions"]
         S1(["S.1 Sign in with Google"])
